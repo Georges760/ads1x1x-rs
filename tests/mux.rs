@@ -17,7 +17,7 @@ macro_rules! mux_test {
                 async(feature = "async", tokio::test)
             )]
             async fn can_read() {
-                let default_config = Config::default();
+                let default_config = Config::default().with_high(BF::OS);
                 let config = Config::default().with_high(BF::OS).with_high($config_bits);
                 let transactions = [
                     I2cTrans::write_read(
@@ -50,9 +50,11 @@ macro_rules! mux_test {
                 async(feature = "async", tokio::test)
             )]
             async fn read_then_read_different_triggers_new_measurement() {
-                let default_config = Config::default();
+                let default_config = Config::default().with_high(BF::OS);
                 let config = Config::default().with_high(BF::OS).with_high($config_bits);
-                let other_config = Config::default().with_high($other_config_bits);
+                let other_config = Config::default()
+                    .with_high(BF::OS)
+                    .with_high($other_config_bits);
                 let transactions = [
                     I2cTrans::write_read(
                         DEV_ADDR,
