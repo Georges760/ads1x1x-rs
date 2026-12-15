@@ -10,6 +10,7 @@ and this project adheres to [Semantic Versioning](http://semver.org/spec/v2.0.0.
 
 ### Added
 - Async support with the `async` feature, in addition to the default sync support.
+- `model` feature: `model::Ads1x1x`, a model of the devices as an I2C target for emulators and tests (Rust 1.81 or later).
 
 ### Changed
 - Raised MSRV to 1.75.0.
